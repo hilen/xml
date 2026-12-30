@@ -1,0 +1,6 @@
+[package]
+name = "parsers"
+
+[dependencies]
+xml = { path = "../.." }
+regex = { path = "../../../regex" }

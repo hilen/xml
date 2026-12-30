@@ -1,0 +1,19 @@
+main {
+    parser = xml.reader?
+    events = parser.feed("<p:item xmlns:p='urn:test' value='&amp;'>ab".bytes, false)?
+    for item in parser.feed("c</p:item>".bytes, true)? { events.append(item.clone()) }
+    if events[1].namespace != "urn:test" or events[1].attributes["value"] != "&" {
+        exit(1)
+    }
+    if xml.serialize(events)? != `<p:item xmlns:p="urn:test" value="&amp;">abc</p:item>` {
+        exit(1)
+    }
+    xml.parse("<bad>") {
+        Ok(_) exit(1)
+        Err(_) {}
+    }
+    xml.parse("<!DOCTYPE x><x/>") {
+        Ok(_) exit(1)
+        Err(_) {}
+    }
+}
