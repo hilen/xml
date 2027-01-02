@@ -2,5 +2,5 @@
 name = "parsers"
 
 [dependencies]
-xml = { path = "../.." }
-regex = { path = "../../../regex" }
+xml = "0.1.5"
+regex = "0.1.5"

@@ -2,4 +2,4 @@
 name = "xml_shorts"
 
 [dependencies]
-xml = { path = "../.." }
+xml = "0.1.5"
